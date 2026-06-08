@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3개년 매출 실적 분석 및 예측 포털</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header>
+            <div class="brand-section">
+                <h1><i class="fa-solid fa-chart-line"></i> SALES ANALYTICS</h1>
+                <p>3개년 매출 실적 진단 및 시뮬레이터 포털 (2023년 ~ 2026년)</p>
+            </div>
+            
+            <!-- Tab Navigation (5 Tools) -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i> 종합 대시보드
+                </button>
+                <button class="tab-btn" onclick="switchTab('seasonality')">
+                    <i class="fa-solid fa-sliders-h"></i> 계절성 시뮬레이터
+                </button>
+                <button class="tab-btn" onclick="switchTab('efficiency')">
+                    <i class="fa-solid fa-horse"></i> 경주당 효율 진단
+                </button>
+                <button class="tab-btn" onclick="switchTab('channels')">
+                    <i class="fa-solid fa-wallet"></i> 발매채널 시뮬레이터
+                </button>
+                <button class="tab-btn" onclick="switchTab('tracker')">
+                    <i class="fa-solid fa-circle-check"></i> 목표 달성률 추적
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Tool 1: 종합 대시보드 -->
+            <section id="dashboard" class="tab-panel active">
+                <!-- KPI Rows -->
+                <div class="grid-3">
+                    <div class="glass-panel kpi-card">
+                        <div class="kpi-title"><i class="fa-solid fa-calendar-days"></i> 2025년 연간 매출 실적</div>
+                        <div class="kpi-value cyan-glow">6조 4,239 억원</div>
+                        <div class="kpi-change change-down"><i class="fa-solid fa-arrow-trend-down"></i> 전년비 -1.38% (2024년 6조 5,138억원)</div>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <div class="kpi-title"><i class="fa-solid fa-chart-simple"></i> 2026년 1분기 실적</div>
+                        <div class="kpi-value purple-glow">1조 6,555 억원</div>
+                        <div class="kpi-change change-up"><i class="fa-solid fa-arrow-trend-up"></i> 전년 동기비 +3.34% (2025년 1분기 1조 6,019억원)</div>
+                    </div>
+                    <div class="glass-panel kpi-card">
+                        <div class="kpi-title"><i class="fa-solid fa-circle-nodes"></i> 2026년 연간 추정 매출</div>
+                        <div class="kpi-value green-glow">6조 9,090 억원</div>
+                        <div class="kpi-change change-up"><i class="fa-solid fa-arrow-trend-up"></i> 2025년 실적 대비 +7.55% 예상</div>
+                    </div>
+                </div>
+
+                <!-- Analysis Charts -->
+                <div class="grid-2">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-chart-area"></i> 3개년 연간/분기별 매출 추이</h2>
+                            <select id="dbYearSelect" onchange="updateDashboardCharts()">
+                                <option value="all">전체 3개년 비교</option>
+                                <option value="2023">2023년</option>
+                                <option value="2024">2024년</option>
+                                <option value="2025">2025년</option>
+                                <option value="2026">2026년 (추정포함)</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="dbQuarterChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-table-list"></i> 매출 분석 종합 요약표</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>연도</th>
+                                        <th class="text-right">1분기</th>
+                                        <th class="text-right">2분기</th>
+                                        <th class="text-right">3분기</th>
+                                        <th class="text-right">4분기</th>
+                                        <th class="text-right">연간 합계</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2023년 실적</td>
+                                        <td class="text-right">1조 4,809억</td>
+                                        <td class="text-right">1조 6,860억</td>
+                                        <td class="text-right">1조 6,485억</td>
+                                        <td class="text-right">1조 6,854억</td>
+                                        <td class="text-right">6조 5,007억</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024년 실적</td>
+                                        <td class="text-right">1조 5,750억</td>
+                                        <td class="text-right">1.687조(추정)</td>
+                                        <td class="text-right">1.639조(추정)</td>
+                                        <td class="text-right">1.613조(추정)</td>
+                                        <td class="text-right">6조 5,139억</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025년 실적</td>
+                                        <td class="text-right">1조 6,019억</td>
+                                        <td class="text-right">1.654조(추정)</td>
+                                        <td class="text-right">1.664조(추정)</td>
+                                        <td class="text-right">1.505조(추정)</td>
+                                        <td class="text-right">6조 4,240억</td>
+                                    </tr>
+                                    <tr class="highlight-row">
+                                        <td>2026년 추정</td>
+                                        <td class="text-right">1조 6,555억(실적)</td>
+                                        <td class="text-right">1조 7,866억</td>
+                                        <td class="text-right">1조 7,598억</td>
+                                        <td class="text-right">1조 7,070억</td>
+                                        <td class="text-right">6조 9,090억</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert-box info">
+                    <strong>💡 종합 시사점:</strong> 최근 3개년 동안 6.4조~6.5조원 사이에서 성장이 다소 정체되어 있었으나, 2026년 들어 1분기 실적이 전년비 3.3% 성장하며 기저 효과 및 제도적 개선(상한 상향)이 실적으로 가시화되고 있습니다.
+                </div>
+            </section>
+
+            <!-- Tool 2: 계절성 시뮬레이터 -->
+            <section id="seasonality" class="tab-panel">
+                <div class="layout-sidebar">
+                    <!-- Controls Sidebar -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-sliders"></i> 시뮬레이션 제어</h2>
+                        </div>
+                        <div class="form-group">
+                            <label>2026년 연간 성장률 오프셋 <span id="valGrowthOffset" class="value">0%</span></label>
+                            <input type="range" id="simGrowthOffset" min="-15" max="15" value="0" step="0.5" oninput="runSeasonalitySimulation()">
+                        </div>
+                        <div class="form-group">
+                            <label>상반기 가중치 보정 (%) <span id="valH1Weight" class="value">50.0%</span></label>
+                            <input type="range" id="simH1Weight" min="40" max="60" value="50" oninput="adjustHalfWeights('H1')">
+                        </div>
+                        <div class="form-group">
+                            <label>하반기 가중치 보정 (%) <span id="valH2Weight" class="value">50.0%</span></label>
+                            <input type="range" id="simH2Weight" min="40" max="60" value="50" oninput="adjustHalfWeights('H2')">
+                        </div>
+                        <button class="btn-primary" onclick="resetSeasonalitySim()"><i class="fa-solid fa-rotate-left"></i> 설정 초기화</button>
+                    </div>
+
+                    <!-- Chart & Table Area -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-chart-line"></i> 월별 매출 추이 및 2026 시뮬레이션 곡선</h2>
+                        </div>
+                        <div class="chart-container" style="margin-bottom: 20px;">
+                            <canvas id="simSeasonalityChart"></canvas>
+                        </div>
+                        <div class="alert-box info">
+                            <strong>📊 월별 시뮬레이션 결과:</strong> 2026년 시뮬레이션 결과 예상 매출액은 약 <strong id="simEstimatedSales" style="color: var(--primary);">6조 9,090 억원</strong>이며, 기존 2025년 대비 <strong id="simYoYRate" style="color: var(--accent-green);">+7.55%</strong> 변동할 것으로 예측됩니다.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 3: 경주당 효율 진단 -->
+            <section id="efficiency" class="tab-panel">
+                <div class="grid-2">
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-chart-bar"></i> 연도별 경주당 평균 매출액 추이 (만원)</h2>
+                            <select id="effYearSelect" onchange="updateEfficiencyCharts()">
+                                <option value="all">전체 연도 비교</option>
+                                <option value="2023">2023년</option>
+                                <option value="2024">2024년</option>
+                                <option value="2025">2025년</option>
+                                <option value="2026">2026년 (1분기)</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="effBarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-file-medical"></i> 월별 경주당 효율 등급 진단표</h2>
+                        </div>
+                        <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>월별</th>
+                                        <th>2023년</th>
+                                        <th>2024년</th>
+                                        <th>2025년</th>
+                                        <th>2026년</th>
+                                        <th>평가 진단</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="efficiencyTableBody">
+                                    <!-- Rendered dynamically in app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box">
+                    <strong>🧐 효율성 분석 리포트:</strong> 
+                    - **최우수 월(High Efficiency)**: 매년 12월(연평균 1.1~1.2억/경주) 및 3월(봄철 개막 효과).
+                    - **취약 월(Low Efficiency)**: 매년 1~2월(한파 및 야외 관람 위축으로 경주당 7~8천만원 선 유지).
+                    - **2026년 특징**: 1분기 평균 1억 412만원으로 전년 동기(9,678만원) 대비 효율이 대폭 개선되며 본격적인 우상향 궤도에 진입함.
+                </div>
+            </section>
+
+            <!-- Tool 4: 발매채널 시뮬레이터 -->
+            <section id="channels" class="tab-panel">
+                <div class="layout-sidebar">
+                    <!-- Sliders -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-sliders"></i> 전이율 설정</h2>
+                        </div>
+                        <div class="alert-box info" style="font-size:12px; padding: 10px;">
+                            현금(지폐) 구매 고객 및 기존 전자카드(장외 등) 고객의 <strong>전자마권(모바일 앱)</strong> 전환 시뮬레이션입니다. (전자마권 이용자는 인당 평균 구매액이 증가하여 매출 향상을 가져옵니다)
+                        </div>
+                        <div class="form-group">
+                            <label>현금 ➔ 전자마권 전이율 (%) <span id="valCashTransfer" class="value">0%</span></label>
+                            <input type="range" id="simCashTransfer" min="0" max="50" value="0" oninput="runChannelSimulation()">
+                        </div>
+                        <div class="form-group">
+                            <label>전자카드 ➔ 전자마권 전이율 (%) <span id="valCardTransfer" class="value">0%</span></label>
+                            <input type="range" id="simCardTransfer" min="0" max="50" value="0" oninput="runChannelSimulation()">
+                        </div>
+                        
+                        <div class="tracker-status" style="margin-top: 20px;">
+                            <div class="tracker-status-title">전환에 따른 추가 매출 효과</div>
+                            <div id="simChannelRevenueGained" class="tracker-status-val on-track">+0 억원</div>
+                            <div class="tracker-advice">전자마권 시너지 계수: 1.15배 적용</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Share Visualization -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-chart-pie"></i> 발매 채널 비중 변화 (2025 기준 시뮬레이션)</h2>
+                        </div>
+                        <div class="grid-2" style="align-items: center; margin-bottom: 0;">
+                            <div class="chart-container short">
+                                <canvas id="channelShareChart"></canvas>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--text-secondary);">시뮬레이션 채널별 비중</h3>
+                                <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+                                    <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--panel-border); padding-bottom:6px;">
+                                        <span><i class="fa-solid fa-circle" style="color:var(--accent-orange);"></i> 현금(창구) 비중</span>
+                                        <span id="shareCashVal" style="font-weight:600;">51.2%</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--panel-border); padding-bottom:6px;">
+                                        <span><i class="fa-solid fa-circle" style="color:var(--secondary);"></i> 전자카드 비중</span>
+                                        <span id="shareCardVal" style="font-weight:600;">27.4%</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--panel-border); padding-bottom:6px;">
+                                        <span><i class="fa-solid fa-circle" style="color:var(--primary);"></i> 전자마권 비중</span>
+                                        <span id="shareTicketVal" style="font-weight:600;">21.4%</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--accent-green); padding-top:4px;">
+                                        <span>총 시뮬레이션 매출</span>
+                                        <span id="totalSimRevVal">6조 4,239억</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool 5: 목표 달성률 추적 -->
+            <section id="tracker" class="tab-panel">
+                <div class="layout-sidebar">
+                    <!-- Target Setting Inputs -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-bullseye"></i> 2026년 목표 설정</h2>
+                        </div>
+                        <div class="form-group">
+                            <label>2026년 연간 매출 목표 (조원)</label>
+                            <input type="number" id="targetSalesInput" min="6.0" max="8.0" value="6.9" step="0.05" oninput="runTrackerCalculation()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>1분기 실제 매출 (조원)</label>
+                            <input type="number" id="actualQ1Input" value="1.6555" readonly style="opacity: 0.6; cursor: not-allowed;">
+                        </div>
+                        
+                        <div class="tracker-status">
+                            <div class="tracker-status-title">목표 달성 전망 상태</div>
+                            <div id="trackerStatusBadge" class="tracker-status-val on-track">ON TRACK</div>
+                            <div id="trackerStatusDetails" class="tracker-advice">목표 달성 가능성 높음</div>
+                        </div>
+                    </div>
+
+                    <!-- Target calculations output and charts -->
+                    <div class="glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-calculator"></i> 남은 분기 필요 성장성 (Run-Rate) 진단</h2>
+                        </div>
+                        <div class="grid-2" style="margin-bottom:0;">
+                            <div class="chart-container short">
+                                <canvas id="trackerGaugeChart"></canvas>
+                            </div>
+                            <div style="display:flex; flex-direction:column; justify-content:center; gap:15px; font-size:14px;">
+                                <div class="alert-box info" style="margin-bottom:0;">
+                                    <strong>⚙️ 목표 달성을 위한 요구사항:</strong>
+                                    <p style="margin-top:6px; font-size:13px;">1분기 매출 1.655조원을 제외하고 남은 3개 분기(2~4분기) 동안 총 <strong id="trackerReqRemaining" style="color:var(--primary);">5.244조원</strong>을 달성해야 합니다.</p>
+                                    <p style="margin-top:6px; font-size:13px;">이를 위해 남은 기간 동안 전년 동기 대비 평균 <strong id="trackerReqGrowth" style="color:var(--accent-green);">+8.7%</strong> 이상 매출을 신장시켜야 합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Section -->
+        <footer>
+            <p>&copy; 2026 Sales Analytics Portal. All rights reserved. Data source: Internal Sales Database.</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
